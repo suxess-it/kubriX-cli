@@ -309,6 +309,13 @@ func Apps(rendered []byte) ([]string, error) {
 	return AppsLayered(nil, rendered)
 }
 
+// RequiresApplicationDefaults reports whether the target values use map-format applications,
+// which override rather than replace the default applications.
+func RequiresApplicationDefaults(profile []byte) (bool, error) {
+	_, m, err := parseApps(profile)
+	return m != nil, err
+}
+
 // AppsLayered returns the applications installed by a target values file layered over the defaults file
 // (values-kubrix-default.yaml), as the bootstrap Application passes them to the target chart.
 // A list-format profile replaces the defaults' applications, so they are ignored.
