@@ -114,7 +114,7 @@ func kubrixDefaults(t *testing.T) []byte {
 
 func TestOSSStackAppsPerClusterType(t *testing.T) {
 	kind, k8s := ossApps(t, "kind"), ossApps(t, "k8s")
-	for _, app := range []string{"external-dns", "falco", "kyverno", "velero", "minio"} {
+	for _, app := range []string{"external-dns", "falco", "kyverno", "velero"} {
 		if slices.Contains(kind, app) {
 			t.Errorf("%s must not be installed on kind", app)
 		}
@@ -122,7 +122,10 @@ func TestOSSStackAppsPerClusterType(t *testing.T) {
 			t.Errorf("%s must be installed on k8s", app)
 		}
 	}
-	for _, app := range []string{"traefik", "argocd", "keycloak", "backstage"} {
+	if slices.Contains(kind, "minio") || slices.Contains(k8s, "minio") {
+		t.Error("minio must not be installed; seaweedfs replaces it")
+	}
+	for _, app := range []string{"traefik", "argocd", "keycloak", "backstage", "seaweedfs"} {
 		if !slices.Contains(kind, app) || !slices.Contains(k8s, app) {
 			t.Errorf("%s must be installed everywhere", app)
 		}
