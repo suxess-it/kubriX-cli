@@ -3,7 +3,8 @@
   "extends": [
     "config:recommended",
     ":semanticCommits",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "security:gomodIndirectSecurityUpdates"
   ],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
@@ -14,7 +15,7 @@
     {
       "description": "Modules compiled into the binary ship to users, so their updates cut a patch release.",
       "matchManagers": ["gomod"],
-      "matchDepTypes": ["require"],
+      "matchDepTypes": ["require", "indirect"],
       "semanticCommitType": "fix",
       "semanticCommitScope": "deps"
     },
@@ -33,6 +34,13 @@
       "description": "Merge minor and patch updates once required checks pass.",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "automerge": true
+    },
+    {
+      "description": "Keep golang.org/x/net up to date even when GitHub vulnerability alerts are unavailable.",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "matchPackageNames": ["golang.org/x/net"],
+      "enabled": true
     }
   ],
   "customManagers": [
