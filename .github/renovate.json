@@ -34,6 +34,13 @@
       "description": "Merge minor and patch updates once required checks pass.",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "automerge": true
+    },
+    {
+      "description": "Keep golang.org/x/net up to date even when GitHub vulnerability alerts are unavailable.",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "matchPackageNames": ["golang.org/x/net"],
+      "enabled": true
     }
   ],
   "customManagers": [
