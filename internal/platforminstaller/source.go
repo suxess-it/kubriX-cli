@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"strings"
 
@@ -30,6 +29,8 @@ type Source struct {
 	Image string
 	// InsecureRegistry allows a registry over plain HTTP, for a local one.
 	InsecureRegistry bool
+	// rawRetry overrides the default download policy in package tests.
+	rawRetry *rawRetryPolicy
 }
 
 func (s Source) rawURL(repo, ref, path string) string {
@@ -51,7 +52,7 @@ func refPath(ref string) string {
 // Manifest downloads install-manifests.yaml of the ref.
 func (s Source) Manifest(ctx context.Context, repo, ref string) ([]byte, error) {
 	data, status, err := s.fetch(ctx, repo, ref, "install-manifests.yaml")
-	if err == nil && status != http.StatusOK {
+	if err == nil && status == http.StatusNotFound {
 		err = fmt.Errorf("fetching %s: HTTP %d (is the branch pushed?)", s.rawURL(repo, ref, "install-manifests.yaml"), status)
 	}
 	return data, err
@@ -66,7 +67,7 @@ func (s Source) Apps(ctx context.Context, repo, ref, targetType, clusterType str
 		if err != nil {
 			return nil, err
 		}
-		if status != http.StatusOK {
+		if status == http.StatusNotFound {
 			continue
 		}
 		if platformrepo.IsTemplate(path) {
@@ -79,41 +80,19 @@ func (s Source) Apps(ctx context.Context, repo, ref, targetType, clusterType str
 		if err != nil {
 			return nil, err
 		}
-		if status != http.StatusOK {
+		if status == http.StatusNotFound {
+			required, err := platformrepo.RequiresApplicationDefaults(data)
+			if err != nil {
+				return nil, fmt.Errorf("parsing %s: %w", path, err)
+			}
+			if required {
+				return nil, fmt.Errorf("fetching %s: HTTP 404 (required by map-format target values)", s.rawURL(repo, ref, platformrepo.DefaultValuesPath))
+			}
 			defaults = nil
 		}
 		return platformrepo.AppsLayered(defaults, data)
 	}
 	return nil, fmt.Errorf("no values file for target type %q on %s@%s", targetType, repo, ref)
-}
-
-// fetch tries anonymously first: raw.githubusercontent.com answers 404 for public repos
-// when sent a token that cannot see them (e.g. a fine-grained PAT scoped to another org).
-// The token is only used as a fallback for private forks.
-func (s Source) fetch(ctx context.Context, repo, ref, path string) ([]byte, int, error) {
-	url := s.rawURL(repo, ref, path)
-	data, status, err := get(ctx, url, "")
-	if status == http.StatusNotFound && s.Token != "" {
-		data, status, err = get(ctx, url, s.Token)
-	}
-	return data, status, err
-}
-
-func get(ctx context.Context, url, token string) ([]byte, int, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-	if err != nil {
-		return nil, 0, err
-	}
-	if token != "" {
-		req.Header.Set("Authorization", "token "+token)
-	}
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return nil, 0, err
-	}
-	defer func() { _ = resp.Body.Close() }()
-	data, err := io.ReadAll(resp.Body)
-	return data, resp.StatusCode, err
 }
 
 // ImageTagExists reports whether the installer image has the tag.
