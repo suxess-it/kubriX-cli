@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.1.8](https://github.com/suxess-it/kubriX-cli/compare/v0.1.7...v0.1.8) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update module charm.land/bubbletea/v2 to v2.4.1 ([#52](https://github.com/suxess-it/kubriX-cli/issues/52)) ([01e7055](https://github.com/suxess-it/kubriX-cli/commit/01e70550e7fa55ddb7a230e5f97471adeaa9ec6c))
+* **deps:** update module charm.land/bubbletea/v2 to v2.4.2 ([#70](https://github.com/suxess-it/kubriX-cli/issues/70)) ([d6d60d5](https://github.com/suxess-it/kubriX-cli/commit/d6d60d5709b099769b81f15ee423d9a77136b289))
+* **deps:** update module charm.land/lipgloss/v2 to v2.1.2 ([#71](https://github.com/suxess-it/kubriX-cli/issues/71)) ([70943dd](https://github.com/suxess-it/kubriX-cli/commit/70943dd320b56dfdb26076bfe8f2d7029bde8333))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.2 ([#55](https://github.com/suxess-it/kubriX-cli/issues/55)) ([93c82f2](https://github.com/suxess-it/kubriX-cli/commit/93c82f2449ede4c5dad2fc9baecd801c15198511))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.3 ([#69](https://github.com/suxess-it/kubriX-cli/issues/69)) ([ccc2a1d](https://github.com/suxess-it/kubriX-cli/commit/ccc2a1dfa142080de9ffdab2b6b1a2181e283ffe))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.4 ([#72](https://github.com/suxess-it/kubriX-cli/issues/72)) ([55a3372](https://github.com/suxess-it/kubriX-cli/commit/55a3372f1970413ed623c9a04e139eec8e878167))
+* **deps:** update module go.yaml.in/yaml/v3 to v3.0.6 ([#64](https://github.com/suxess-it/kubriX-cli/issues/64)) ([765350f](https://github.com/suxess-it/kubriX-cli/commit/765350f82e90722c22bb5b8003714a4d2434a93f))
+* **deps:** update module go.yaml.in/yaml/v3 to v4 ([#26](https://github.com/suxess-it/kubriX-cli/issues/26)) ([97dd12b](https://github.com/suxess-it/kubriX-cli/commit/97dd12b9aa90f00a93d9b27b7d167f7d1065153d))
+* **deps:** update module golang.org/x/mod to v0.44.0 ([#54](https://github.com/suxess-it/kubriX-cli/issues/54)) ([8f14b62](https://github.com/suxess-it/kubriX-cli/commit/8f14b6245727cab571266319b91724569ef15459))
+
+
+### Other
+
+* **deps:** update amannn/action-semantic-pull-request action to v6.1.5 ([#67](https://github.com/suxess-it/kubriX-cli/issues/67)) ([1708e4a](https://github.com/suxess-it/kubriX-cli/commit/1708e4a1e52b9f1155b3ce464fa48eee4cfb920e))
+* **deps:** update dependency golangci/golangci-lint to v2.16.0 ([#53](https://github.com/suxess-it/kubriX-cli/issues/53)) ([591e728](https://github.com/suxess-it/kubriX-cli/commit/591e728644b3645ec223c8629c929e8875a111c3))
+* **deps:** update github actions ([#48](https://github.com/suxess-it/kubriX-cli/issues/48)) ([5665e51](https://github.com/suxess-it/kubriX-cli/commit/5665e5186893e8f9c363b657321d2b757b0d7a1d))
+* **deps:** update go toolchain ([#50](https://github.com/suxess-it/kubriX-cli/issues/50)) ([beae4db](https://github.com/suxess-it/kubriX-cli/commit/beae4dbc0ddf9736d684604691367e400890d43e))
+* **deps:** update golangci/golangci-lint-action action to v10 ([#56](https://github.com/suxess-it/kubriX-cli/issues/56)) ([818509c](https://github.com/suxess-it/kubriX-cli/commit/818509c902d219a2d25c2cbf133bc93da069a340))
+
 ## [0.1.7](https://github.com/suxess-it/kubriX-cli/compare/v0.1.6...v0.1.7) (2026-12-26)
 
 
